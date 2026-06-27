@@ -32,10 +32,17 @@ const formatBooking = (booking) => ({
 });
 
 const createBooking = asyncHandler(async (req, res) => {
-  const { skill: skillId, date, message } = req.body;
+  const { date, message } = req.body;
+  const rawSkillId = req.body.skillId !== undefined ? req.body.skillId : req.body.skill;
+  const skillId = Number(rawSkillId);
+
+  if (!Number.isInteger(skillId) || skillId <= 0) {
+    res.status(400);
+    throw new Error('Skill ID must be a valid numeric ID');
+  }
 
   const skill = await prisma.skill.findUnique({
-    where: { id: Number(skillId) },
+    where: { id: skillId },
   });
 
   if (!skill) {

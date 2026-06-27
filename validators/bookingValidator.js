@@ -3,10 +3,19 @@ const validate = require('../middleware/validateMiddleware');
 
 const createBookingValidator = [
   body('skill')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('Skill must be a valid numeric ID'),
+  body('skillId')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('Skill must be a valid numeric ID'),
+  body('skill')
+    .if(body('skillId').not().exists())
     .notEmpty()
     .withMessage('Skill ID is required')
-    .isMongoId()
-    .withMessage('Skill must be a valid ID'),
+    .isInt({ min: 1 })
+    .withMessage('Skill must be a valid numeric ID'),
   body('date')
     .notEmpty()
     .withMessage('Date is required')

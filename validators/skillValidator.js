@@ -2,7 +2,7 @@ const { body } = require('express-validator');
 const validate = require('../middleware/validateMiddleware');
 
 const CATEGORIES = ['Programming', 'Design', 'Music', 'Language', 'Business', 'Science', 'Other'];
-const AVAILABILITIES = ['Weekdays', 'Weekends', 'Evenings', 'Flexible'];
+const AVAILABILITIES = ['Weekdays', 'Weekends', 'Evenings', 'Flexible', 'By Appointment'];
 
 const createSkillValidator = [
   body('title').notEmpty().withMessage('Title is required').trim(),

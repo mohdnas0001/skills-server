@@ -1,6 +1,9 @@
 const asyncHandler = require('../utils/asyncHandler');
 const { prisma } = require('../config/db');
 
+const normalizeAvailability = (availability) =>
+  availability === 'By Appointment' ? 'Flexible' : availability;
+
 const formatSkill = (skill) => ({
   _id: skill.id,
   title: skill.title,
@@ -84,7 +87,7 @@ const createSkill = asyncHandler(async (req, res) => {
       title,
       description,
       category,
-      availability,
+      availability: normalizeAvailability(availability),
       instructorId: Number(req.user._id),
     },
     include: {
@@ -119,7 +122,10 @@ const updateSkill = asyncHandler(async (req, res) => {
       title: title !== undefined ? title : existingSkill.title,
       description: description !== undefined ? description : existingSkill.description,
       category: category !== undefined ? category : existingSkill.category,
-      availability: availability !== undefined ? availability : existingSkill.availability,
+      availability:
+        availability !== undefined
+          ? normalizeAvailability(availability)
+          : existingSkill.availability,
     },
     include: {
       instructor: {
